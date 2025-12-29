@@ -1,10 +1,46 @@
 *{
     margin: 0;
     padding: 0;
-    border-sizing:boder-box;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
 }
 
-html,body{
+html, body {
     width: 100%;
     height: 100%;
 }
+
+#map {
+    width: 100%;
+    height: 100vh;
+}
+
+/* Login / Signup UI */
+#loginBox {
+    position: absolute;
+    z-index: 1000;
+    left: 12px;
+    top: 12px;
+    background: rgba(255,255,255,0.95);
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    min-width: 260px;
+}
+
+#loginBox input, #loginBox button {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+#loginTabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.hidden { display: none; }
