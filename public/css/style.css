@@ -8,39 +8,53 @@
 html, body {
     width: 100%;
     height: 100%;
+    background: #fff6b3;
 }
 
-#map {
-    width: 100%;
-    height: 100vh;
-}
+/* Layout */
+.layout { display:flex; height: calc(100vh - 88px); gap: 24px; padding: 32px 42px 32px 42px; }
+.col-left { flex: 0 0 36%; padding-left: 20px }
+.col-center { flex: 0 0 32%; overflow:auto; padding: 12px }
+.col-right { flex: 1 1 32%; padding-right: 20px }
 
-/* Login / Signup UI */
-#loginBox {
-    position: absolute;
-    z-index: 1000;
-    left: 12px;
-    top: 12px;
-    background: rgba(255,255,255,0.95);
-    padding: 12px;
-    border-radius: 8px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
-    min-width: 260px;
-}
+#map { width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
 
-#loginBox input, #loginBox button {
-    display: block;
-    width: 100%;
-    margin-bottom: 8px;
-    padding: 8px 10px;
-    border-radius: 6px;
-    border: 1px solid #ddd;
-}
+.hero { background: #ffd400; border-radius: 12px; padding: 56px; height: 100%; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; box-shadow: 0 12px 38px rgba(0,0,0,0.10) }
+.hero h1 { font-size: 36px; color: #073b23; margin-bottom: 14px }
+.hero p { color: rgba(0,0,0,0.65); max-width:420px; line-height:1.6 }
 
-#loginTabs {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 8px;
-}
+/* Login / Signup UI (modal) */
+#authModal .modal-inner { position: fixed; inset:0; background: rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:2000 }
+#loginBox { background:white; padding:18px; border-radius:12px; width:360px; box-shadow:0 12px 36px rgba(0,0,0,0.16); }
+#loginBox input, #loginBox button { display:block; width:100%; margin-bottom:10px; padding:10px; border-radius:8px; border:1px solid #e6e6e6 }
+#loginTabs { display:flex; gap:8px; margin-bottom:10px }
 
-.hidden { display: none; }
+.hidden { display:none }
+
+/* Navigation */
+#mainNav { position: fixed; top: 0; left: 0; right: 0; height: 80px; background: linear-gradient(90deg,#06b06b,#2bd18b); display:flex; align-items:center; z-index:1500; box-shadow: 0 8px 24px rgba(0,0,0,0.12) }
+.nav-inner { width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between }
+.brand { display:flex; gap:12px; align-items:center; color:#fff }
+.brand .logo { font-size:30px }
+.brand .title { font-weight:800; font-size:20px }
+.nav-actions { display:flex; gap:12px; align-items:center }
+.btn-link { background:transparent; border:none; color:#fff; padding:8px 10px; border-radius:8px; cursor:pointer }
+.btn-primary { background:#fff; color:#06b06b; border:none; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:700 }
+.avatar-btn { background: rgba(255,255,255,0.12); border:none; color:#fff; padding:8px; border-radius:999px; cursor:pointer }
+.profile-dropdown { position:absolute; right:24px; top:80px; background:white; border-radius:8px; padding:12px; box-shadow:0 8px 30px rgba(0,0,0,0.12); }
+
+#favoritesPanel { position: fixed; left: 18px; top: 100px; width: 340px; background: white; z-index: 1200; border-radius: 12px; padding: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+#favoritesList { list-style:none; padding:0; margin:0 0 8px 0; max-height:420px; overflow:auto }
+#favoritesList li { padding:10px; border-bottom:1px solid #f2f2f2; display:flex; justify-content:space-between; align-items:center }
+#favoritesList button { padding:6px 8px; border-radius:6px; }
+
+.card { background:white; border-radius:12px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,0.07); margin-bottom:20px }
+.profile-head { display:flex; gap:12px; align-items:center }
+.avatar-large { font-size:40px; width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#f2f2f2 }
+.fav-actions .btn-small { margin-right:6px }
+.list-card ul { list-style:none; padding:0; margin:0 }
+.list-card li { padding:10px; border-bottom:1px dashed #eee }
+
+/* small helpers */
+.text-muted { color: #666 }
+.btn-small { padding:6px 8px; border-radius:6px }

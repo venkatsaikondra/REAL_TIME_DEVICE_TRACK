@@ -7,31 +7,110 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer" /> 
 </head>
 <body>
-    <div id="loginBox">
-        <div id="loginTabs">
-            <button id="tabSignIn">Sign In</button>
-            <button id="tabSignUp">Sign Up</button>
+    <header id="mainNav">
+        <div class="nav-inner">
+            <div class="brand">
+                <div class="logo">�</div>
+                <div class="title">Plan Maker</div>
+            </div>
+            <nav class="nav-actions">
+                <button id="navSignIn" class="btn-link">Sign In</button>
+                <button id="navSignUp" class="btn-primary">Sign Up</button>
+                <div id="profileWrap" class="hidden">
+                    <button id="navProfile" class="avatar-btn"><span id="profileAvatar">👤</span></button>
+                    <div id="profileDropdown" class="profile-dropdown hidden">
+                        <div id="profileNameDisplay">User</div>
+                        <button id="viewProfileBtn">View Profile</button>
+                        <button id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+                <button id="btnFavorites" class="btn-link">Favorites</button>
+            </nav>
         </div>
+    </header>
 
-        <form id="signInForm">
-            <input id="signin_username" placeholder="Username or Email" />
-            <input id="signin_password" type="password" placeholder="Password" />
-            <button type="button" id="signinBtn">Sign In & Share Location</button>
-        </form>
+    <main class="layout">
+        <section class="col-left">
+            <div class="hero">
+                <h1>Pin places. Invite people. Execute the plan.</h1>
+                <p>Create collaborative plans by pinning locations and assigning participants — export, share, and track progress together.</p>
+            </div>
+        </section>
 
-        <form id="signUpForm" class="hidden">
-            <input id="signup_username" placeholder="Username" />
-            <input id="signup_email" placeholder="Email" />
-            <input id="signup_phone" placeholder="Phone" />
-            <input id="signup_password" type="password" placeholder="Password" />
-            <button type="button" id="signupBtn">Create Account & Share Location</button>
-        </form>
+        <section class="col-center">
+            <div class="card profile-card">
+                <div class="profile-head">
+                    <div class="avatar-large" id="avatarLarge">👩🏽‍🌾</div>
+                    <div class="profile-meta">
+                        <div id="profileHandle">Not signed in</div>
+                        <div id="profileStats">0 Favorites • 0 Trees</div>
+                    </div>
+                </div>
+            </div>
 
-        <div id="authMessage" style="color:#b00; font-size:0.9rem; min-height:1.2rem;"></div>
+            <div class="card list-card">
+                <h3>Plans</h3>
+                <div class="fav-actions" style="display:flex; gap:8px; margin-bottom:8px;">
+                    <button id="exportFavs" class="btn-small">Export Plan</button>
+                    <button id="importFavs" class="btn-small">Import Plan</button>
+                    <input id="importFile" type="file" accept="application/json" style="display:none" />
+                    <button id="showHistory" class="btn-small">History</button>
+                </div>
+                <ul id="favoritesList"></ul>
+                <div id="planParticipants" style="margin-top:12px; display:none">
+                    <h4>Participants</h4>
+                    <ul id="participantsList"></ul>
+                    <div style="margin-top:8px">
+                        <input id="participantName" placeholder="Add participant name" style="padding:6px; border-radius:6px; border:1px solid #ddd; width:60%" />
+                        <button id="addParticipantBtn" class="btn-small">Add</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="col-right">
+            <div id="map"></div>
+        </section>
+    </main>
+
+    <div id="authModal" class="modal hidden">
+        <div class="modal-inner">
+            <div id="loginBox">
+                <div id="loginTabs">
+                    <button id="tabSignIn">Sign In</button>
+                    <button id="tabSignUp">Sign Up</button>
+                </div>
+
+                <form id="signInForm">
+                    <input id="signin_username" placeholder="Username or Email" />
+                    <input id="signin_password" type="password" placeholder="Password" />
+                    <button type="button" id="signinBtn" class="btn-primary">Sign In & Share Location</button>
+                </form>
+
+                <form id="signUpForm" class="hidden">
+                    <input id="signup_username" placeholder="Username" />
+                    <input id="signup_email" placeholder="Email" />
+                    <input id="signup_phone" placeholder="Phone" />
+                    <input id="signup_password" type="password" placeholder="Password" />
+                    <button type="button" id="signupBtn" class="btn-primary">Create Account & Share Location</button>
+                </form>
+
+                <div id="authMessage" style="color:#b00; font-size:0.9rem; min-height:1.2rem;"></div>
+            </div>
+        </div>
     </div>
-    <div id="map"></div>
+
+    <aside id="favoritesPanel" class="hidden">
+        <h3>My Favorites</h3>
+        <ul id="favoritesList"></ul>
+        <button id="closeFavorites">Close</button>
+    </aside>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet-src.min.js" integrity="sha512-3/WyQrhTdqSVmSifQS62akgtNBhZha2lS44TnoN9Jk3J01FvsKK4suVmz6t5FtccGb5iJw58GoFhBjPE5EPc8Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
+    <!-- Marker cluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster-src.js"></script>
     <script src="/js/script.js"></script>
 </body>
 </html>
